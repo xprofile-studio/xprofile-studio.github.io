@@ -1615,15 +1615,6 @@ if (matchMedia('(hover: hover)').matches && !reduce) document.querySelectorAll('
   addEventListener('scroll', rafS(onW), { passive: true }); addEventListener('resize', onW); onW();
 }
 
-// ---- live proof: a small fps chart next to the numbers
-{ const cvF = $('fpsChart'), gF = cvF.getContext('2d'), hist = []; let on = false, fr = 0, lt = 0;
-  const drawF = () => { const W = cvF.width, H = cvF.height; gF.clearRect(0, 0, W, H);
-    gF.fillStyle = 'rgba(80,240,250,.12)'; for (let y = 0; y < H; y += 8) gF.fillRect(0, y, W, 1);
-    hist.forEach((v, i) => { const h = Math.max(2, Math.round(v / 70 * H)); gF.fillStyle = v >= 50 ? '#50F0FA' : v >= 30 ? '#FFC93C' : '#FF3EA5'; gF.fillRect(W - (hist.length - i) * 5, H - h, 4, h); }); };
-  const tickF = (t) => { if (!on) return; fr++; if (t - lt >= 250) { hist.push(fr * 1000 / (t - lt)); if (hist.length > 48) hist.shift(); fr = 0; lt = t; drawF(); } requestAnimationFrame(tickF); };
-  new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) { lt = performance.now(); fr = 0; requestAnimationFrame(tickF); } }, { threshold: .2 }).observe(cvF);
-}
-
 // header turns solid after the hero
 const hdr = $('hdr');
 const onS = () => hdr.classList.toggle('solid', scrollY > innerHeight * .8);
