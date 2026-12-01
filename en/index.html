@@ -297,6 +297,8 @@ a:hover .roll .ch,a:focus-visible .roll .ch,button:hover .roll .ch,button:focus-
   .navb{top:auto;bottom:24px;margin:0;width:44px;height:44px}
   .prev{left:auto;right:76px}.next{right:22px}
   .count{display:none}
+  .thumbs{right:142px;bottom:18px;padding:8px 4px 6px;overflow-x:auto;scrollbar-width:none;gap:6px}.thumbs::-webkit-scrollbar{display:none}
+  .thumbs button{flex:0 0 auto;width:34px;height:46px}.thumbs button[aria-pressed=true]{width:44px;height:58px}
 }
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
@@ -396,6 +398,66 @@ footer{display:none}
 .stats small{display:block;margin-top:8px;color:var(--muted);font-size:13px;line-height:1.35}
 .work .tech{margin:26px 0 0;color:var(--muted);font-size:14px;max-width:none}
 @media (max-width:980px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pf{margin-top:110px}
+.pf-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 0 30px}
+.pf-head p{margin:0;color:var(--muted);max-width:26em}
+.more-h{font:880 clamp(52px,7vw,104px)/.84 Anybody;font-stretch:56%;text-transform:uppercase;margin:0}
+.pf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.pcase{--c:var(--cyan);position:relative;display:flex;flex-direction:column;background:#121735;padding:14px;box-shadow:0 -3px 0 0 #121735,0 3px 0 0 #121735,-3px 0 0 0 #121735,3px 0 0 0 #121735}
+.pcase::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:3px;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.pcase:hover::after,.pcase:focus-within::after{transform:scaleX(1)}
+.pcase.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:8px}
+.stage{position:relative;aspect-ratio:4/3;overflow:hidden;isolation:isolate;background:radial-gradient(70% 70% at 50% 35%,color-mix(in srgb,var(--c) 62%,transparent),transparent 72%),linear-gradient(180deg,#0B0D1A,#090A14)}
+.pcase.wide .stage{aspect-ratio:16/11}
+.stage::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:24px 24px;-webkit-mask:radial-gradient(80% 70% at 50% 40%,#000,transparent);mask:radial-gradient(80% 70% at 50% 40%,#000,transparent)}
+.dev{position:absolute;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.scr{position:absolute;overflow:hidden;background:#000}
+.scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .7s ease}
+.scr img.on{opacity:1}
+.ph{width:24%;aspect-ratio:9/19.4;border-radius:15%/7%;background:#121216;box-shadow:inset 0 0 0 2px #3c3f50,0 26px 44px rgba(0,0,0,.55)}
+.ph .scr{inset:3.6% 4.2%;border-radius:12%/5.6%}
+.ph::after{content:"";position:absolute;left:50%;top:5%;width:28%;height:3.2%;margin-left:-14%;border-radius:99px;background:#0A0A0C;z-index:2}
+.br{border-radius:10px;background:#E9ECF3;box-shadow:0 26px 46px rgba(0,0,0,.5)}
+.br::before{content:"";position:absolute;left:3%;top:2.2%;width:9%;height:3.4%;background:radial-gradient(circle,#FF5F57 34%,transparent 38%) 0 50%/33% 100% no-repeat,radial-gradient(circle,#FEBC2E 34%,transparent 38%) 50% 50%/33% 100% no-repeat,radial-gradient(circle,#28C840 34%,transparent 38%) 100% 50%/33% 100% no-repeat}
+.br::after{content:"";position:absolute;left:24%;right:24%;top:1.6%;height:4.6%;border-radius:99px;background:#fff}
+.br .scr{left:0;right:0;bottom:0;top:8%;border-radius:0 0 10px 10px}
+.st-awr .p2{left:36%;top:6%;width:28%;z-index:3}
+.st-awr .p1{left:13%;top:13%;width:24%;transform:rotate(-8deg);z-index:2}
+.st-awr .p3{left:63%;top:13%;width:24%;transform:rotate(8deg);z-index:2}
+.pcase:hover .st-awr .p1{transform:translate(-14%,-2%) rotate(-13deg)}
+.pcase:hover .st-awr .p3{transform:translate(14%,-2%) rotate(13deg)}
+.pcase:hover .st-awr .p2{transform:translateY(-4%) scale(1.03)}
+.br.b1{aspect-ratio:16/9.8}
+.st-namu .b1{left:5%;top:12%;width:76%;z-index:1}
+.st-namu .p1{left:70%;top:30%;width:22%;z-index:2;transform:rotate(4deg)}
+.pcase:hover .st-namu .b1{transform:translate(-3%,-3%)}
+.pcase:hover .st-namu .p1{transform:translate(4%,-4%) rotate(0deg)}
+.st-salam .b3,.st-salam .b2{aspect-ratio:16/9.8}
+.st-salam .b3{left:22%;top:6%;width:66%;opacity:.5}
+.st-salam .b2{left:14%;top:16%;width:72%;opacity:.8}
+.st-salam .b1{left:6%;top:28%;width:78%;z-index:2}
+.pcase:hover .st-salam .b3{transform:translate(8%,-6%)}
+.pcase:hover .st-salam .b2{transform:translate(4%,-3%)}
+.pcase:hover .st-salam .b1{transform:translate(-2%,2%)}
+.dots{position:absolute;left:14px;bottom:12px;display:flex;gap:6px;z-index:4}
+.dots i{width:8px;height:8px;background:rgba(255,255,255,.3);transition:background .4s,width .4s}
+.dots i.on{width:22px;background:var(--c)}
+.info{position:relative;padding:24px 10px 10px}
+.pcase.wide .info{padding:24px 26px}
+.no{position:absolute;right:10px;top:12px;font:880 64px/1 Anybody;font-stretch:56%;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--c) 70%,transparent)}
+.kind{margin:0 0 8px;color:var(--c);font-size:13px;font-weight:750;font-stretch:90%}
+.info h4{margin:0 0 12px;max-width:80%;font:880 clamp(36px,3.6vw,52px)/.88 Anybody;font-stretch:58%;text-transform:uppercase}
+.desc{margin:0 0 16px;color:var(--muted);font-size:15px;line-height:1.55;max-width:34em}
+.chips{margin:0 0 20px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.chips li{padding:5px 10px;font-size:13px;font-weight:650;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.info .links{display:flex;flex-wrap:wrap;gap:10px}
+.info .links a{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;border:2px solid var(--line);color:var(--text);text-decoration:none;font-weight:750;font-size:15px;transition:border-color .3s,background .3s,color .3s}
+.info .links a:hover{border-color:var(--c)}
+.info .links a.go{background:var(--c);border-color:var(--c);color:#0B0D1A;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 60%,#000)}
+.info .links a.go:hover{filter:brightness(1.08)}
+@media (max-width:980px){.pcase.wide{grid-template-columns:1fr}.pcase.wide .info{padding:24px 10px 10px}}
+@media (max-width:760px){.pf{margin-top:80px}.pf-head{display:block}.pf-head p{margin-top:12px}.pf-grid{grid-template-columns:1fr}.no{font-size:52px}}
+@media (prefers-reduced-motion:reduce){.dev,.scr img,.pcase::after{transition:none}}
 .work .cta .btn-line{display:inline-flex}
 @media (max-width:560px){.psr>div{grid-template-columns:1fr;gap:4px}}
 
@@ -636,7 +698,6 @@ mark.hl.in{background-size:100% 82%;color:#0B0D1A}
   <ul>
     <li><a href="#top"><span class="roll" data-roll>Work</span></a></li>
     <li><a href="#layanan"><span class="roll" data-roll>Services</span></a></li>
-    <li><a href="#bukti"><span class="roll" data-roll>Proof</span></a></li>
     <li><a href="#proses"><span class="roll" data-roll>Process</span></a></li>
     <li><a href="#faq"><span class="roll" data-roll>FAQ</span></a></li>
     <li><a href="#kontak"><span class="roll" data-roll>Contact</span></a></li>
@@ -667,7 +728,7 @@ mark.hl.in{background-size:100% 82%;color:#0B0D1A}
       <a class="btn btn-wa" href="#kontak">Discuss your project</a>
       <a class="btn btn-line" href="#layanan">See services</a>
     </div>
-    <p class="proof"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#50F0FA" d="M4 2.8v18.4c0 .6.6.9 1.1.6l15.4-9.2a.7.7 0 0 0 0-1.2L5.1 2.2c-.5-.3-1.1 0-1.1.6Z"/></svg></span>Our own game is live on Google Play.</p>
+    <p class="proof"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#50F0FA" d="M4 2.8v18.4c0 .6.6.9 1.1.6l15.4-9.2a.7.7 0 0 0 0-1.2L5.1 2.2c-.5-.3-1.1 0-1.1.6Z"/></svg></span>Our work is live on Google Play, the App Store and local government public services.</p>
   </div>
 </section>
 
@@ -740,26 +801,65 @@ mark.hl.in{background-size:100% 82%;color:#0B0D1A}
         <div class="tag">Real screen recording</div>
       </div>
     </div>
+    <div class="pf" id="portofolio">
+      <div class="pf-head rv"><h3 class="more-h">Portfolio</h3><p>Apps and websites we have built that people are using right now.</p></div>
+      <div class="pf-grid">
+        <article class="pcase wide rv" style="--c:#FF7A1A">
+          <div class="stage st-awr" data-stage>
+            <div class="dev ph p1"><div class="scr"><img src="../assets/p-awr-kelas.webp" width="360" height="776" loading="lazy" alt="AWR Fitness: Pilates class details and the Join Class button" class="on"></div></div>
+            <div class="dev ph p3"><div class="scr"><img src="../assets/p-awr-qr.webp" width="360" height="776" loading="lazy" alt="AWR Fitness: QR code for gym check-in" class="on"></div></div>
+            <div class="dev ph p2"><div class="scr" data-cyc><img src="../assets/p-awr-home.webp" width="360" height="776" loading="lazy" alt="AWR Fitness: home screen with this week visits and upcoming classes" class="on"><img src="../assets/p-awr-member.webp" width="360" height="776" loading="lazy" alt="AWR Fitness: membership details"></div></div>
+            <div class="dots" aria-hidden="true"></div>
+          </div>
+          <div class="info">
+            <span class="no" aria-hidden="true">01</span>
+            <p class="kind">Mobile app · Android + iOS</p>
+            <h4>AWR Fitness Indonesia</h4>
+            <p class="desc">A gym app for members and trainers: class and trainer booking, QR code check-in, visit history, even membership leave requests.</p>
+            <ul class="chips"><li>Flutter</li><li>Android</li><li>iOS</li><li>QR check-in</li></ul>
+            <div class="links"><a class="go" href="https://play.google.com/store/apps/details?id=com.gym.awr_fitness_app" target="_blank" rel="noopener">Google Play</a><a href="https://apps.apple.com/id/app/awr-fitness-indonesia/id6751766882" target="_blank" rel="noopener">App Store</a></div>
+          </div>
+        </article>
+        <article class="pcase rv" style="--c:#F04A2B">
+          <div class="stage st-namu" data-stage>
+            <div class="dev br b1"><div class="scr" data-cyc><img src="../assets/n-namu-1.webp" width="960" height="540" loading="lazy" alt="Namu Balai Kota: Masuk. Temukan. Rasakan." class="on"><img src="../assets/n-namu-2.webp" width="960" height="540" loading="lazy" alt="Namu Balai Kota: the five-step visit flow"><img src="../assets/n-namu-3.webp" width="960" height="540" loading="lazy" alt="Namu Balai Kota: visit schedule and sessions"><img src="../assets/n-namu-4.webp" width="960" height="540" loading="lazy" alt="Namu Balai Kota: frequently asked questions"></div></div>
+            <div class="dev ph p1"><div class="scr"><img src="../assets/p-namu-mob.webp" width="360" height="720" loading="lazy" alt="Namu Balai Kota on a phone" class="on"></div></div>
+            <div class="dots" aria-hidden="true"></div>
+          </div>
+          <div class="info">
+            <span class="no" aria-hidden="true">02</span>
+            <p class="kind">Landing page · Jakarta City Hall</p>
+            <h4>Namu Balai Kota</h4>
+            <p class="desc">The main page of the educational visit program at Jakarta City Hall: tour packages, Saturday sessions and the booking flow. We built the page and wrote its content.</p>
+            <ul class="chips"><li>Landing page</li><li>Copywriting</li><li>Responsive</li></ul>
+            <div class="links"><a class="go" href="https://smartcity.jakarta.go.id/id/kunjungan/namu-balaikota/" target="_blank" rel="noopener">View the page</a></div>
+          </div>
+        </article>
+        <article class="pcase rv" style="--c:#2C8CE0">
+          <div class="stage st-salam" data-stage>
+            <div class="dev br b3"><div class="scr"><img src="../assets/n-salam-3.webp" width="960" height="540" loading="lazy" alt="" class="on"></div></div>
+            <div class="dev br b2"><div class="scr"><img src="../assets/n-salam-2.webp" width="960" height="540" loading="lazy" alt="" class="on"></div></div>
+            <div class="dev br b1"><div class="scr" data-cyc><img src="../assets/n-salam-1.webp" width="960" height="540" loading="lazy" alt="Salam: home page of the Banda Aceh public service super app" class="on"><img src="../assets/n-salam-2.webp" width="960" height="540" loading="lazy" alt="Salam: mobile app screens"><img src="../assets/n-salam-3.webp" width="960" height="540" loading="lazy" alt="Salam: frequently asked questions"><img src="../assets/n-salam-4.webp" width="960" height="540" loading="lazy" alt="Salam: download the app on Google Play and the App Store"></div></div>
+            <div class="dots" aria-hidden="true"></div>
+          </div>
+          <div class="info">
+            <span class="no" aria-hidden="true">03</span>
+            <p class="kind">Landing page + admin website · Banda Aceh City</p>
+            <h4>Salam</h4>
+            <p class="desc">The public service super app of the Banda Aceh City Government. We built the app landing page and the admin website its team uses.</p>
+            <ul class="chips"><li>Landing page</li><li>Admin website</li><li>Public service</li></ul>
+            <div class="links"><a class="go" href="https://salam.bandaacehkota.go.id/" target="_blank" rel="noopener">View the page</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="bukti" class="band b-panel">
-  <div class="wrap">
-    <h2 class="flip">Live <mark class="hl">proof</mark></h2>
-    <p class="intro rv">We built the page you are looking at too. The numbers below are measured right now on your device, not claimed.</p>
-    <div class="hud"><div class="hud-top"><span class="dot"></span>LIVE from your device<canvas id="fpsChart" width="240" height="48" aria-hidden="true"></canvas></div>
-    <div class="live">
-      <div><span id="lvLoad">–</span><small>seconds until the page was ready</small></div>
-      <div><span id="lvKb">–</span><small>KB downloaded so far</small></div>
-      <div><span id="lvFps">–</span><small>animation frames per second right now</small></div>
-      <div><span>0</span><small>third-party animation libraries</small></div>
-    </div></div>
-    <p class="note2 rv">3D Bit, the pixel transitions and every animation on this page are written in our own code on the browser canvas, without three.js or GSAP. This is the kind of speed we aim for in client apps too.</p>
-  </div>
-</section>
 
 
-<section id="proses" class="band b-dark">
+
+<section id="proses" class="band b-panel">
   <div class="wrap">
     <h2 class="flip">How we <mark class="hl">work</mark></h2>
     <p class="intro rv">Four clear stages, so you always know where the project stands.</p>
@@ -774,7 +874,7 @@ mark.hl.in{background-size:100% 82%;color:#0B0D1A}
 </section>
 
 
-<section id="faq" class="band b-panel">
+<section id="faq" class="band b-dark">
   <div class="wrap faq">
     <h2 class="flip">Common <mark class="hl">questions</mark></h2>
     <div>
@@ -1117,10 +1217,29 @@ const form = document.getElementById('brief'), err = document.getElementById('er
 const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); }), { threshold: .8 });
 
 
+// ================================================================ portfolio: screens cycle while visible
+(() => {
+  const stages = [...document.querySelectorAll('[data-stage]')];
+  stages.forEach(st => { const c = st.querySelector('[data-cyc]'), d = st.querySelector('.dots'); if (!c || !d) return; d.innerHTML = [...c.children].map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join(''); });
+  if (reduce) return;
+  const vis = new Set();
+  const io2 = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)), { threshold: .35 });
+  stages.forEach(st => io2.observe(st));
+  setInterval(() => vis.forEach(st => { const c = st.querySelector('[data-cyc]'); if (!c || c.children.length < 2 || st.matches(':hover')) return;
+    const L = [...c.children], k = L.findIndex(i => i.classList.contains('on')), n = (k + 1) % L.length;
+    L[k].classList.remove('on'); L[n].classList.add('on'); st.querySelectorAll('.dots i').forEach((dt, j) => dt.classList.toggle('on', j === n)); }), 2800);
+})();
+
 // ================================================================ v5: showcase hero
 const SLIDES = [
   { t: 'Lari dari Kenyataan', k: 'Android game · Flutter + Flame', y: '2026', tint: '#FF3EA5', img: '../assets/s-game.webp', bg: '../assets/s-game.webp', thumb: '../assets/s-game.webp',
     href: 'https://play.google.com/store/apps/details?id=com.xprofile.ldk', ext: true, video: true, alt: 'Screen recording of the game Lari dari Kenyataan' },
+  { t: 'AWR Fitness', k: 'Gym app · Android + iOS', y: '2025', tint: '#FF7A1A', img: '../assets/s-awr.webp', bg: '../assets/s-awr.webp', thumb: '../assets/s-awr.webp',
+    href: 'https://play.google.com/store/apps/details?id=com.gym.awr_fitness_app', ext: true, alt: 'Three AWR Fitness Indonesia screens: class details, home and QR check-in' },
+  { t: 'Namu Balai Kota', k: 'Landing page · Jakarta City Hall visits', y: 'Live', tint: '#F04A2B', img: '../assets/s-namu.webp', bg: '../assets/s-namu.webp', thumb: '../assets/s-namu.webp',
+    href: 'https://smartcity.jakarta.go.id/id/kunjungan/namu-balaikota/', ext: true, alt: 'The Namu Balai Kota landing page on desktop and on a phone' },
+  { t: 'Salam', k: 'Landing page + admin · Banda Aceh City', y: 'Live', tint: '#1A7FD1', img: '../assets/s-salam.webp', bg: '../assets/s-salam.webp', thumb: '../assets/s-salam.webp',
+    href: 'https://salam.bandaacehkota.go.id/', ext: true, alt: 'Sections of the Salam landing page, the public service super app of Banda Aceh City' },
   { t: 'Bug Report', k: 'Video series · famous bugs, explained', y: '2026', tint: '#50F0FA', img: '../assets/s-bug.webp', bg: '../assets/s-bug.webp', thumb: '../assets/s-bug.webp',
     href: 'https://www.tiktok.com/@xprofile.studio', ext: true, isNew: true, alt: 'Bug Report still: a voxel rocket lifting off, Bit beside it' },
   { t: 'Kantor AI', k: 'Video series · AI in our office', y: '2026', tint: '#7CF29A', img: '../assets/s-kantor.webp', bg: '../assets/s-kantor.webp', thumb: '../assets/s-kantor.webp',
@@ -1193,7 +1312,12 @@ const fitTitle = () => {
   const total = ttl.scrollWidth, longest = Math.max(...words.map(w => w.offsetWidth));
   const target = vw * (narrow ? .9 : .86);
   // wide screens: one line; phones: allow wrapping by word
-  const k = narrow ? target / longest : Math.min(target / total, (innerHeight * .26) / 100 * 1.15);
+  // phones: never more than two lines, so the title doesn't bury the picture
+  let k2 = target / longest;
+  if (narrow && words.length > 2) { const ws = words.map(w => w.offsetWidth), sp = 24;
+    let best = Infinity; for (let j = 1; j < ws.length; j++) { const a = ws.slice(0, j).reduce((x, y) => x + y, 0) + sp * (j - 1), b = ws.slice(j).reduce((x, y) => x + y, 0) + sp * (ws.length - j - 1); best = Math.min(best, Math.max(a, b)); }
+    k2 = Math.min(k2, target / best * .97); }
+  const k = narrow ? k2 : Math.min(target / total, (innerHeight * .26) / 100 * 1.15);
   ttl.style.fontSize = Math.max(44, Math.min(narrow ? 132 : 230, 100 * k)) + 'px';
 };
 let cur = -1, busy = false;
@@ -1215,6 +1339,7 @@ function go(i, first) {
   frs.forEach((f, k) => { if (k !== i && k !== prevI) f.classList.remove('left'); if (k === prevI && dir < 0) f.classList.remove('left'); });
   bgi.forEach((b, k) => b.classList.toggle('on', k === i));
   tbs.forEach((b, k) => b.setAttribute('aria-pressed', k === i ? 'true' : 'false'));
+  if (thumbs.scrollWidth > thumbs.clientWidth + 2) { const tb = tbs[i]; thumbs.scrollTo({ left: tb.offsetLeft - (thumbs.clientWidth - 58) / 2, behavior: reduce ? 'auto' : 'smooth' }); }
   count.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(SLIDES.length).padStart(2, '0');
   live.textContent = s.t + ', ' + s.k;
   const swap = () => {
@@ -1351,19 +1476,6 @@ if (matchMedia('(hover: hover)').matches && !reduce) document.querySelectorAll('
     const el = e.target, to = +el.dataset.to; if (reduce || !to) { el.textContent = to; return; }
     const t0 = performance.now(); const f = () => { const k = Math.min(1, (performance.now() - t0) / 1200), v = Math.round(to * (1 - Math.pow(1 - k, 3))); el.textContent = v; if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }), { threshold: .6 });
   document.querySelectorAll('.num[data-to]').forEach(n => io4.observe(n)); }
-// ---- live proof: measured on the visitor's device
-{ const lvLoad = $('lvLoad'), lvKb = $('lvKb'), lvFps = $('lvFps');
-  const measure = () => {
-    const nav = performance.getEntriesByType('navigation')[0];
-    const ready = nav && nav.domContentLoadedEventEnd ? nav.domContentLoadedEventEnd : performance.now();
-    lvLoad.textContent = (ready / 1000).toFixed(2);
-    let bytes = 0; [nav, ...performance.getEntriesByType('resource')].forEach(en => { if (en) bytes += en.transferSize || en.encodedBodySize || 0; });
-    lvKb.textContent = Math.max(1, Math.round(bytes / 1024)).toLocaleString('en-US');
-  };
-  let fpsOn = false, frames = 0, last = 0;
-  const fps = (t) => { if (!fpsOn) return; frames++; if (t - last >= 1000) { lvFps.textContent = Math.round(frames * 1000 / (t - last)); frames = 0; last = t; measure(); } requestAnimationFrame(fps); };
-  new IntersectionObserver(([e]) => { fpsOn = e.isIntersecting; if (fpsOn) { measure(); frames = 0; last = performance.now(); requestAnimationFrame(fps); } }, { threshold: .3 }).observe($('bukti'));
-}
 
 // ---- every section changes in like the hero: a pixel curtain breaks away, heading letters flip in
 { const split = (el) => { const walk = (node) => { [...node.childNodes].forEach(n => {
@@ -1399,7 +1511,7 @@ if (matchMedia('(hover: hover)').matches && !reduce) document.querySelectorAll('
       if (t < END) requestAnimationFrame(step); else cv.remove(); };
     requestAnimationFrame(step);
   };
-  const secs = document.querySelectorAll('#tentang, #layanan, #karya, #bukti, #proses, #faq, #kontak');
+  const secs = document.querySelectorAll('#tentang, #layanan, #karya, #proses, #faq, #kontak');
   const ioC = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { ioC.unobserve(e.target); curtain(e.target); } }), { threshold: .08 });
   secs.forEach(sct => ioC.observe(sct));
 }
